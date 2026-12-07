@@ -1,0 +1,12 @@
+# 보고서 원고·데이터·출력물은 저장소에 올리지 않는다
+*.hwp
+*.hwpx
+*.pdf
+*.xlsx
+*.csv
+*.pptx
+node_modules/
+__pycache__/
+feedback/backup/
+.env
+*.local.*

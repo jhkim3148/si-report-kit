@@ -1,0 +1,8 @@
+{
+  "name": "si-report-kit",
+  "description": "서울연구원 SI리포트(SI Report) 작성 에이전트 팀. 주제 폴더 관리 → 기획(분석과 반복하며 확정) → 데이터 확보·분석·검증 → 집필 → G3 스타일 그림 → 검수 → 한글(hwp) 조립 → 피드백 환류. 8개 에이전트 + 오케스트레이터 스킬 + G3 디자인 스킬.",
+  "version": "0.1.0",
+  "author": { "name": "jhkim3148", "url": "https://github.com/jhkim3148" },
+  "repository": "https://github.com/jhkim3148/si-report-kit",
+  "keywords": ["si-report", "policy-report", "agent-team", "hwp", "korean", "claude-code-plugin"]
+}
