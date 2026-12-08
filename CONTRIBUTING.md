@@ -35,3 +35,16 @@
 | 연결 | 토론 결과 중 채택된 것은 planner(기획 수정)나 writer(문장 수정)로 넘기고, 반복되는 지적은 `99_피드백`에 기록 |
 
 토론 에이전트끼리 직접 대화할 수 없으므로, 오케스트레이터가 라운드마다 앞 발언을 다음 에이전트 프롬프트에 넣어 주는 방식으로 진행합니다.
+
+## 사례: 합성 시민 패널 점검(4S) 붙이기
+기획 확정 직전에 요청 시에만 도는 단계를 위 방식으로 붙인 사례입니다. 설계는 `docs/합성패널점검_설계서_v5.md`.
+
+| 넣은 곳 | 한 일 |
+|---|---|
+| `agents/si-panel-sampler.md`, `si-panel-persona.md`, `si-panel-synthesizer.md` | 층 구성·추출, 페르소나 응답, 취합. persona는 `disallowedTools`로 파일·셸·웹 도구를 막음 |
+| `skills/si-report-kit/SKILL.md` | 단계 표에 4S-1~3, 2절 3-1, 3절 트리거 |
+| `skills/si-report-kit/references/합성패널점검_가이드.md`, `scripts/persona/` | 절차·실패 규칙, 데이터 점검·추출·검증 스크립트 |
+| 기존 에이전트(planner·analyst·writer·reviewer) | 합성 응답을 근거·인용으로 쓰지 않는 규칙 |
+| `tests/` | 스크립트 시험과 점검 기록·게이트 2 자동 검사 |
+
+에이전트가 사용자 승인을 기다릴 수 없으므로 sampler는 게이트 1 전후로 나누어 부르고, persona 호출·응답 저장·synthesizer 호출의 연결은 오케스트레이터가 합니다.

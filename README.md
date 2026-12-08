@@ -8,12 +8,14 @@
 | 구성 | 위치 | 역할 |
 |---|---|---|
 | 오케스트레이터 스킬 | `skills/si-report-kit/SKILL.md` | 단계 진행·승인 게이트·에이전트 호출 |
-| 에이전트 8개 | `agents/` | 아래 표 |
+| 에이전트 11개 | `agents/` | 아래 표 |
 | 가이드 2종 | `skills/si-report-kit/references/guides/` | 스타일가이드(형식·문체, 2026 제1~7호 분석), 논리전개가이드(장 사이 논리 사슬) |
-| 작업 규칙 | `skills/si-report-kit/references/` | 파일 안전·폴더·이름 규칙, 그림·표 가이드, 한글 조립 가이드 |
+| 작업 규칙 | `skills/si-report-kit/references/` | 파일 안전·폴더·이름 규칙, 그림·표 가이드, 한글 조립 가이드, 합성 패널 점검 가이드 |
 | 피드백 누적 | `skills/si-report-kit/feedback/피드백누적.md` | 실제 작업에서 나온 사용자 지적을 일반 규칙으로 정리(98개) |
-| 스크립트 | `skills/si-report-kit/scripts/` | 한글 변환·그림 삽입(HWP COM), HWPML 편집 도우미, PPT→PNG 렌더링 |
+| 스크립트 | `skills/si-report-kit/scripts/` | 한글 변환·그림 삽입(HWP COM), HWPML 편집 도우미, PPT→PNG 렌더링, 합성 패널 데이터 점검·추출·응답 저장(`persona/`) |
 | G3 디자인 스킬 | `skills/g3-seoulplan-design/` | 보고서 그림을 서울시 G3 서울플랜 디자인으로 |
+| 시험·검사 | `tests/` | 합성 패널 스크립트 시험, 점검 기록 표현 검사(`check_synth.py`), 게이트 2 확정 검사(`check_confirm.py`) |
+| 설계서 | `docs/합성패널점검_설계서_v5.md` | 합성 시민 패널 기획 점검 단계 설계 |
 
 | 에이전트 | 하는 일 |
 |---|---|
@@ -25,11 +27,19 @@
 | si-report-reviewer | 읽기 전용 검수(줄글·중복, 논리 연결, 수치·출처, 문구) |
 | si-hwp-builder | 한글 양식에 조립, 쪽수 확인, 새 이름 저장 |
 | si-feedback-curator | 사용자 피드백을 모아 가이드·에이전트 수정안 제안 |
+| si-panel-sampler | (요청 시) 합성 패널 층 구성안 작성, 페르소나 추출 |
+| si-panel-persona | (요청 시) 합성 페르소나 한 명으로서 질문지에 답함. 파일·셸·웹 도구 금지 |
+| si-panel-synthesizer | (요청 시) 합성 응답을 쟁점·제안으로 정리. 비율·순위·인원수를 쓰지 않음 |
 
 ```
-주제 폴더 → 기획 R1 ⇄ 분석·검증 → 기획 확정 → 집필 → 그림 → 검수 → 한글 조립
-                (매 라운드 사람 승인)                                     ↘ 피드백 → 규칙 반영
+주제 폴더 → 기획 R1 ⇄ 분석·검증 → (요청 시 합성 패널 점검) → 기획 확정 → 집필 → 그림 → 검수 → 한글 조립
+                (매 라운드 사람 승인)                                                         ↘ 피드백 → 규칙 반영
 ```
+
+### 합성 시민 패널 점검(선택)
+- 기획 확정 전에, 서로 다른 생활 조건의 합성 페르소나(NVIDIA `Nemotron-Personas-Korea`)에게 기획 요약을 보여 주고 이익·부담·걱정·빠진 사람을 묻습니다. "합성 패널 점검해줘"처럼 요청할 때만 실행됩니다.
+- **실제 시민 참여가 아닙니다.** 응답은 Claude가 프로필을 읽고 쓴 'AI 생성 합성 데이터'이며, 보고서의 인용·근거로 쓰지 않습니다. 점검에서 나온 '추가 확인' 제안은 실제 자료로 확인된 것만 기획에 반영합니다.
+- 절차와 규칙: `skills/si-report-kit/references/합성패널점검_가이드.md`
 
 ## 필요한 환경
 - Windows + Claude Code
@@ -37,8 +47,15 @@
 - Python 3(+ `pywin32`, `pymupdf`, `Pillow`), Node.js(+ `pptxgenjs`)
 
 ```powershell
-python -m pip install pywin32 pymupdf pillow
+python -m pip install pywin32 pymupdf pillow pyarrow
 npm install -g pptxgenjs
+```
+
+합성 패널 점검을 쓸 때만: 페르소나 데이터(약 2GB, CC BY 4.0)를 한 번 직접 내려받아 Drive 동기화 폴더 밖에 둡니다. 저장소에는 올리지 않습니다.
+```powershell
+python -m pip install huggingface_hub
+hf download nvidia/Nemotron-Personas-Korea --repo-type dataset --local-dir <PERSONA>
+python skills/si-report-kit/scripts/persona/check_dataset.py --persona-dir <PERSONA>
 ```
 
 ## 설치

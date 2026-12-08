@@ -5,7 +5,7 @@
     {
       "name": "si-report-kit",
       "source": "./",
-      "description": "SI리포트 작성 에이전트 팀(8인) + 오케스트레이터 + G3 그림 스킬",
+      "description": "SI리포트 작성 에이전트 팀(11인) + 오케스트레이터 + G3 그림 스킬",
       "version": "0.1.0"
     }
   ]
