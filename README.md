@@ -84,3 +84,7 @@ SI리포트 주제 폴더들을 모아 둘 폴더(예: `SI Report`)를 Claude Co
 
 ## 확장하기
 토론 모드 등 새 기능을 붙이는 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요.
+
+## 라이선스
+
+[MIT](LICENSE). 합성 패널 점검에 쓰는 페르소나 데이터(NVIDIA Nemotron-Personas-Korea)는 저장소에 포함되지 않으며 별도 라이선스(CC BY 4.0)를 따릅니다.
