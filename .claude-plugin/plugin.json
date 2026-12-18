@@ -4,5 +4,6 @@
   "version": "0.1.0",
   "author": { "name": "jhkim3148", "url": "https://github.com/jhkim3148" },
   "repository": "https://github.com/jhkim3148/si-report-kit",
+  "license": "MIT",
   "keywords": ["si-report", "policy-report", "agent-team", "hwp", "korean", "claude-code-plugin"]
 }
