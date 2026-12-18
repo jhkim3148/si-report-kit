@@ -1,6 +1,6 @@
 ---
 name: si-report-kit
-description: "서울연구원 SI리포트(SI Report) 전용 작업 키트 오케스트레이터. 주제 폴더 만들기 → 기획(분석과 반복하며 R1·R2… 확정) → 데이터 확보·분석·검증 → 집필 → G3 그림·표 → 검수 → 한글(hwp) 조립 → 피드백 반영까지 8개 에이전트(si-folder-manager, si-report-planner, si-data-analyst, si-report-writer, si-figure-designer, si-report-reviewer, si-hwp-builder, si-feedback-curator)를 단계마다 사용자 승인을 받으며 조율한다. 'SI리포트', 'SI Report', '서울연구원 리포트', '새 주제 시작', '기획안', '헤드라인', '실태 분석', '초안 작성', '검수', '주·자료 다듬기', '한글에 반영', 'hwp로', '그림 G3로', '피드백 반영', '가이드 업데이트' 요청이나 SI Report 폴더의 주제 작업이면 반드시 사용. 일부 단계만(검수만, 그림만, 기획만) 요청해도 사용. 일반 정책연구보고서(50쪽+)는 policy-research-kit을 쓴다."
+description: "서울연구원 SI리포트(SI Report) 전용 작업 키트 오케스트레이터. 주제 폴더 만들기 → 기획(분석과 반복하며 R1·R2… 확정) → 데이터 확보·분석·검증 → 집필 → G3 그림·표 → 검수 → 한글(hwp) 조립 → 피드백 반영까지 11개 에이전트(si-folder-manager, si-report-planner, si-data-analyst, si-report-writer, si-figure-designer, si-report-reviewer, si-hwp-builder, si-feedback-curator, 요청 시 합성 패널 점검용 si-panel-sampler, si-panel-persona, si-panel-synthesizer)를 단계마다 사용자 승인을 받으며 조율한다. 'SI리포트', 'SI Report', '서울연구원 리포트', '새 주제 시작', '기획안', '헤드라인', '실태 분석', '초안 작성', '검수', '주·자료 다듬기', '한글에 반영', 'hwp로', '그림 G3로', '피드백 반영', '가이드 업데이트', '합성 패널 점검해줘', '합성 패널 돌려줘', '합성 시민 패널' 요청이나 SI Report 폴더의 주제 작업이면 반드시 사용. 일부 단계만(검수만, 그림만, 기획만) 요청해도 사용. 일반 정책연구보고서(50쪽+)는 policy-research-kit을 쓴다."
 ---
 
 # SI리포트 키트
@@ -21,6 +21,9 @@ description: "서울연구원 SI리포트(SI Report) 전용 작업 키트 오케
 | 3 분석·검증 | si-data-analyst | `03_데이터/분석결과/*.xlsx`, 검증표 | 결과 화면 → 승인 |
 | 4 기획 R2… | si-report-planner | 새 라운드 기획안 + 기획변경기록 + 재분석 요청 | 매 라운드 승인 |
 | (3↔4 반복, 기획 '확정'까지) | | | |
+| 4S-1 합성 패널 구성(요청 시) | si-panel-sampler | `00_기획/…_합성패널구성_YYMMDD_R[n].md` | 구성안·요약·질문지 화면 → 승인 |
+| 4S-2 응답 생성 | si-panel-persona | `03_데이터/합성패널/…_합성패널응답_YYMMDD_R[n].jsonl` | - |
+| 4S-3 취합 | si-panel-synthesizer | `00_기획/…_합성패널점검_YYMMDD_R[n].md` | 제안별 채택 / 미채택 / 보류 |
 | 5 집필 | si-report-writer | `05_초안/…_초안_YYMMDD_vN.md` | 화면 요약 → 승인 |
 | 6 그림·표 | si-figure-designer | `06_그림/*.pptx, *.png` | 그림 확인 |
 | 7 검수 | si-report-reviewer | `…_검수_YYMMDD_vN.md` | 반영할 항목 선택 |
@@ -35,6 +38,7 @@ description: "서울연구원 SI리포트(SI Report) 전용 작업 키트 오케
 1. R1: 기준문서·자료로 헤드라인 사슬 + 그림·표 계획(데이터 출처) + 논리 점검표 작성 → 사용자 승인
 2. 분석: R1의 `[확보 예정]`/`[보완 분석]` 항목 중 승인된 것을 분석
 3. R2: 분석 결과로 헤드라인·주장을 고치고(가설과 다르면 주장을 바꿈), 바뀐 점과 이유를 기록, 재분석 요청 정리 → 승인
+3-1. (사용자가 요청한 경우만) 합성 패널 점검: 4S-1~3을 진행한다. 절차·검증·실패 규칙은 `references/합성패널점검_가이드.md`를 따른다. 실제 시민 의견이 아니므로 결과를 헤드라인의 근거로 쓰지 않는다. 채택된 제안 중 '추가 확인'은 실제 자료로 확인된 뒤에만 기획에 반영한다. 가이드 6절의 결정·상태·근거 연결 검사를 통과하고 실제 반영 여부를 확인한 뒤에만 확정으로 넘어간다.
 4. 논리 점검표에 빈칸이 없고 사용자가 '확정'하면 집필로 넘어간다. 확정 전에는 본문을 쓰지 않는다.
 
 ## 3. 일부 단계만 요청받았을 때
@@ -42,6 +46,7 @@ description: "서울연구원 SI리포트(SI Report) 전용 작업 키트 오케
 - "그림으로 바꾸는 게 어때? 방향만" → si-figure-designer에 판단만 요청, 파일 만들지 않음
 - "한글에 반영해줘" → 8단계(최신 `_수정` 기준)
 - "피드백 반영해줘", "가이드 업데이트" → 9단계
+- "합성 패널 점검해줘", "합성 패널 돌려줘", "합성 시민 패널" → 4S만(대상 기획안 라운드 확인 후). 실제 시민 참여가 아님을 먼저 알린다. '페르소나', '시민 반응'처럼 넓은 말만으로는 실행하지 않는다
 - 이미 진행 중인 주제(폴더 구조가 다른 경우)도 그대로 작업한다. 폴더 구조 변경은 묻고 복사로만.
 
 ## 4. 모든 단계 공통
@@ -52,7 +57,7 @@ description: "서울연구원 SI리포트(SI Report) 전용 작업 키트 오케
 
 ## 5. 참고 파일
 - 가이드(에이전트가 임의로 고치지 않음): `<KIT>/references/guides/SI리포트_스타일가이드.md`, `SI리포트_논리전개가이드.md`
-- 키트: `references/작업규칙.md`, `references/그림표_가이드.md`, `references/한글조립_가이드.md`, `feedback/피드백누적.md`
-- 스크립트: `scripts/hwp/`(한글 변환·조립), `scripts/figure/`(pptx→png), `scripts/examples/`(지난 작업 예시 코드)
+- 키트: `references/작업규칙.md`, `references/그림표_가이드.md`, `references/한글조립_가이드.md`, `references/합성패널점검_가이드.md`, `feedback/피드백누적.md`
+- 스크립트: `scripts/hwp/`(한글 변환·조립), `scripts/figure/`(pptx→png), `scripts/persona/`(합성 패널 데이터 점검·추출·응답 저장), `scripts/examples/`(지난 작업 예시 코드)
 - 그림 디자인: `<G3>`
 - 샘플: `<작업 루트>\SI리포트_샘플문서\` (중심 모델: 6호 스테디업 프로젝트)
